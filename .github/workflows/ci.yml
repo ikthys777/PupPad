@@ -90,7 +90,11 @@ jobs:
     # (CC-A authorised "rename it to what it actually runs"; a countless name is what
     # actually runs, permanently, and cannot rot the way the last one did.)
     name: Checks
-    runs-on: ubuntu-latest
+    # PINNED, NOT `ubuntu-latest`. That label moved to Ubuntu 26.04, which the
+    # Playwright pinned in .github/ci (1.56.1) cannot install Chromium on, so the job
+    # went red before any browser check ran. Moving Playwright to a release that
+    # supports 26.04 is the lasting fix; lift this pin in the same change.
+    runs-on: ubuntu-24.04
     # RAISED FROM 10 TO 15 BY PUP-WO-0400 (CC-A's ruling). The job was cancelled
     # mid-step at 10m17s once checks 21 and 21-controls were added: the pre-existing
     # checks already take ~9 minutes and the 25 browser-driven red proofs need more.
@@ -639,7 +643,8 @@ jobs:
     if: >-
       github.event_name == 'pull_request'
       || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/stable'))
-    runs-on: ubuntu-latest
+    # Pinned for the same reason as `checks` above: this job drives Chromium too.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     # PUP-WO-0103 §7 requires the permissions to be stated rather than assumed.
     # THIS JOB NEEDS NOTHING BEYOND READ. It verifies and builds; it does not deploy.
