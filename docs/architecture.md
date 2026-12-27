@@ -1278,8 +1278,8 @@ poisoned tree and the child's tablet untested, permanently, which is the very
 failure a check-that-can-go-red exists to prevent.
 
 So the publish job runs on `pull_request` **without** the upload and deploy steps.
-It already needs nothing beyond `contents: read`; `pages: write` and `id-token:
-write` live on the `deploy` job alone, which stays gated to a push. The refusals are
+It already needs nothing beyond `contents: read`; write access to `pages` and
+`id-token` lives on the `deploy` job alone, which stays gated to a push. The refusals are
 then demonstrated on **the path that actually publishes** — better evidence than a
 path built for demonstrating — and the dispatch surface is genuinely unnecessary
 rather than merely unwanted. *(CC-A's original ruling asserted the PR path already
